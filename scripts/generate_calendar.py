@@ -34,8 +34,20 @@ WEEKDAYS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanc
 DARK = "#26352a"
 GRAY = "#777777"
 WHITE = "#ffffff"
-TITLE_GREEN = "#b7d94a"
-WEEKDAY_GREEN = "#8fc63d"
+BANNER_COLORS = {
+    1: "#e3f2fd",
+    2: "#ede7f6",
+    3: "#e8f5e9",
+    4: "#fce4ec",
+    5: "#fff9c4",
+    6: "#fff3e0",
+    7: "#ffe0b2",
+    8: "#e0f2f1",
+    9: "#f9fbe7",
+    10: "#ffccbc",
+    11: "#e8eaf6",
+    12: "#e0f7fa",
+}
 BLUE = "#3288c9"
 LIGHT_BLUE = "#bfe8ff"
 ORANGE = "#ed8b2d"
@@ -336,9 +348,10 @@ def draw_card(canvas: PdfCanvas, month: dict, x: float, y: float) -> None:
     col_w = grid_w / 7
     row_h = grid_h / month["weeks"]
 
-    canvas.rect(x + 1, y + CARD_H - TITLE_H + 1, CARD_W - 2, TITLE_H - 2, TITLE_GREEN, DARK, 0.5)
+    banner_color = BANNER_COLORS[month["month"]]
+    canvas.rect(x + 1, y + CARD_H - TITLE_H + 1, CARD_W - 2, TITLE_H - 2, banner_color, DARK, 0.5)
     canvas.text(x + 6, y + CARD_H - TITLE_H + 6, f"{month['name']} 2027", 11, "F2", DARK)
-    canvas.rect(x + 1, grid_top, CARD_W - 2, WEEKDAY_H, WEEKDAY_GREEN, DARK, 0.5)
+    canvas.rect(x + 1, grid_top, CARD_W - 2, WEEKDAY_H, banner_color, DARK, 0.5)
 
     for column, weekday in enumerate(WEEKDAYS):
         canvas.text_center(grid_x + column * col_w + col_w / 2, grid_top + 4, weekday, 5.5, "F2", DARK)
